@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { advance, modes, shownFace, start } from './study.js';
+import { modes, start } from './study.js';
+import { Stats } from './Stats.jsx';
+import { Training } from './Training.jsx';
 import './style.css';
 
 async function api(path, options) {
-  const result = await fetch('/api/cards' + path, options);
+  const result = await fetch(path, options);
   if (!result.ok) {
     const { detail } = await result.json().catch(() => ({}));
     throw new Error(typeof detail === 'string' ? detail : 'Проверь поля и попробуй ещё раз.');
@@ -20,11 +22,38 @@ function App() {
   const [session, setSession] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const dialog = useRef(null);
+  const imageField = useRef(null);
+  const [imageFile, setImageFile] = useState(null);
+  const [preview, setPreview] = useState(null);
+
+  useEffect(() => {
+    if (!imageFile || session) {
+      setPreview(null);
+      return;
+    }
+    const url = URL.createObjectURL(imageFile);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [imageFile, Boolean(session)]);
+
+  function chooseImage(e) {
+    const file = e.target.files[0];
+    if (file && (!/\.(png|jpe?g)$/i.test(file.name)
+      || (file.type && !['image/png', 'image/jpeg'].includes(file.type))
+      || file.size > 5 * 1024 * 1024)) {
+      e.target.value = '';
+      setImageFile(null);
+      setFeedback({ error: true, text: 'Выбери PNG, JPG или JPEG не больше 5 МБ.' });
+      return;
+    }
+    setImageFile(file ?? null);
+    setFeedback(null);
+  }
 
   async function load() {
     setLoading(true);
     setFeedback(null);
-    try { setCards(await api('')); }
+    try { setCards(await api('/api/cards')); }
     catch (e) { setFeedback({ error: true, text: e.message }); }
     finally { setLoading(false); }
   }
@@ -39,9 +68,10 @@ function App() {
     setBusy(true);
     setFeedback(null);
     try {
-      const card = await api('', { method: 'POST', body });
+      const card = await api('/api/cards', { method: 'POST', body });
       setCards(prev => [card, ...prev]);
       form.reset();
+      setImageFile(null);
       setFeedback({ text: 'Карточка добавлена.' });
     } catch (e) { setFeedback({ error: true, text: e.message }); }
     finally { setBusy(false); }
@@ -54,7 +84,7 @@ function App() {
     setBusy(true);
     setFeedback(null);
     try {
-      await api('/' + id, { method: 'DELETE' });
+      await api('/api/cards/' + id, { method: 'DELETE' });
       setCards(prev => prev.filter(c => c.id !== id));
       setFeedback({ text: 'Карточка удалена.' });
     } catch (e) { setFeedback({ error: true, text: e.message }); }
@@ -65,49 +95,47 @@ function App() {
     setLoading(true);
     setFeedback(null);
     try {
-      const latest = await api('');
+      const latest = await api('/api/cards');
       setCards(latest);
-      setSession(latest.length ? start(latest, mode) : null);
+      setImageFile(null);
+      setSession(latest.length ? { ...start(latest, mode), id: crypto.randomUUID() } : null);
     } catch (e) { setFeedback({ error: true, text: e.message }); }
     finally { setLoading(false); }
   }
 
-  const card = session && session.order[session.index];
-  const face = card && shownFace(session);
   return <main>
     <header><span className="badge">ND</span><div><h1>NearDefine</h1><p>Карточки для слов и терминов</p></div></header>
-    {session ? <section className="panel training" aria-label="Тренировка">
-      <div className="row"><button onClick={() => setSession(null)}>К карточкам</button><span>{session.mode.label}</span></div>
-      {card ? <>
-        <p className="muted" role="status">Карточка {session.index + 1} из {session.order.length}</p>
-        <div className="study-face"><small>{face === 'front' ? 'Лицевая сторона' : 'Оборот'}</small>
-          <p>{card[face]}</p>
-          {face === 'back' && card.image_url && <img src={card.image_url} alt="Иллюстрация к обороту карточки" />}
-        </div>
-        <button className="primary" onClick={() => setSession(s => s.revealed ? advance(s) : {...s, revealed:true})}>
-          {session.revealed ? (session.index + 1 === session.order.length ? 'Завершить' : 'Следующая') : 'Перевернуть'}
-        </button>
-      </> : <div className="study-face"><h2>Тренировка завершена</h2><p>Пройдено карточек: {session.order.length}</p>
-        <button className="primary" disabled={loading} onClick={() => train(session.mode)}>Пройти ещё раз</button></div>}
-      {session && feedback && <p role="alert">{feedback.text}</p>}
-    </section> : <>
+    {session ? <Training api={api} session={session} setSession={setSession} train={train}
+      feedback={feedback} loading={loading} /> : <>
       <section className="panel"><h2>Тренировка</h2><div className="actions">{modes.map(mode =>
         <button key={mode.id} className="primary" disabled={loading || busy || !cards.length} onClick={() => train(mode)}>{mode.label}</button>
       )}</div></section>
       <section className="panel"><h2>Новая карточка</h2>
         <form onSubmit={create}>
-          <div className="fields"><label>Лицевая сторона<textarea name="front" rows="3" maxLength="4000" required /></label>
-          <label>Оборот<textarea name="back" rows="3" maxLength="4000" required /></label></div>
-          <label>Картинка на оборот <span className="muted">(необязательно, до 5 МБ)</span>
-            <input name="image" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+          <div className="fields">
+            <label>Лицевая сторона<textarea name="front" rows="6" maxLength="4000" required /></label>
+            <label>Оборот<textarea name="back" rows="6" maxLength="4000" required /></label>
+            <div className="file-control">
+              <input ref={imageField} name="image" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+                onChange={chooseImage} hidden />
+              <button type="button" className="image-square picker" aria-label={preview ? 'Заменить картинку' : 'Добавить картинку'}
+                title="PNG, JPG или JPEG до 5 МБ" onClick={() => imageField.current.click()}>
+                {preview ? <img src={preview} alt="" /> : <span aria-hidden="true">+</span>}
+              </button>
+              {preview && <button className="clear-image" type="button" aria-label="Убрать выбранную картинку"
+                onClick={() => { imageField.current.value = ''; setImageFile(null); }}>×</button>}
+            </div>
+          </div>
           <button type="submit" className="primary" disabled={busy}>Добавить карточку</button>
         </form>
         {feedback && <p className={feedback.error ? 'error' : 'success'} role={feedback.error ? 'alert' : 'status'}>{feedback.text}</p>}
       </section>
+      <Stats api={api} cards={cards} />
       <section className="panel"><div className="row"><h2>Все карточки <span className="muted">({cards.length})</span></h2>
         <button disabled={loading || busy} onClick={load}>Обновить</button></div>
         {loading ? <p>Загрузка…</p> : cards.length ? <ul>{cards.map(c => <li key={c.id}>
-          <div><strong>{c.front}</strong><p>{c.back}</p>{c.image_url && <small className="muted">С картинкой</small>}</div>
+          <div className="image-square list-image">{c.image_url && <img src={c.image_url} alt="Иллюстрация" loading="lazy" />}</div>
+          <div className="card-copy"><strong>{c.front}</strong><p>{c.back}</p></div>
           <button className="danger" disabled={busy} aria-label={'Удалить карточку: ' + c.front}
             onClick={() => {setDeleteTarget(c); dialog.current.showModal();}}>Удалить</button></li>)}</ul> :
           <p className="muted">Пока нет карточек. Добавь первую или отправь её через API.</p>}

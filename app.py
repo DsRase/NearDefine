@@ -1,10 +1,11 @@
 import io
+import json
 import os
 import sqlite3
 from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 from typing import Annotated
-from uuid import uuid4
+from uuid import UUID, uuid4, uuid5
 
 import boto3
 from botocore.config import Config
@@ -12,12 +13,14 @@ from botocore.exceptions import BotoCoreError, ClientError
 from fastapi import FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.responses import JSONResponse
 from PIL import Image, UnidentifiedImageError
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, StrictBool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.staticfiles import StaticFiles
 
 LIMIT = 5 * 1024 * 1024
-FORMATS = {"PNG": "image/png", "JPEG": "image/jpeg", "WEBP": "image/webp"}
+FORMATS = {"PNG": "image/png", "JPEG": "image/jpeg"}
+IELTS_SEED_ID = "ielts-100-v1"
+IELTS_NAMESPACE = UUID("5f569694-d577-411a-ba04-56e3b2bdbe90")
 
 
 class Card(BaseModel):
@@ -45,7 +48,7 @@ def public(row) -> Card:
 
 def inspect_image(data: bytes) -> str:
     if len(data) > LIMIT:
-        raise HTTPException(413, "Maximum image size is 5 MB.")
+        raise HTTPException(413, "Максимальный размер картинки: 5 МБ.")
     try:
         with Image.open(io.BytesIO(data)) as img:
             kind = FORMATS.get(img.format)
@@ -53,11 +56,77 @@ def inspect_image(data: bytes) -> str:
                 raise ValueError()
             img.verify()
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
-        raise HTTPException(422, "Use a valid PNG, JPEG or WebP up to 16 megapixels.")
+        raise HTTPException(422, "Загрузи PNG, JPG или JPEG до 16 мегапикселей.")
     return kind
 
 
-def create_app(db_path=None, s3=None, bucket=None):
+class Answer(BaseModel):
+    card_id: Annotated[str, Field(pattern=r"^[a-f0-9]{32}$")]
+    known: StrictBool
+
+
+class CompletedRun(BaseModel):
+    id: UUID
+    answers: Annotated[list[Answer], Field(min_length=1)]
+
+
+class RunSummary(BaseModel):
+    total: int
+    known: int
+    unknown: int
+
+
+class RankedCard(BaseModel):
+    front: str
+    count: int
+
+
+class Statistics(BaseModel):
+    total_runs: int
+    above_half: int
+    below_half: int
+    at_half: int
+    last_run: RunSummary | None
+    top_known: list[RankedCard]
+    top_unknown: list[RankedCard]
+
+
+def migrate(db, seed):
+    db.execute("BEGIN IMMEDIATE")
+    db.execute("CREATE TABLE IF NOT EXISTS cards (seq INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, "
+               "front TEXT NOT NULL, back TEXT NOT NULL, image_key TEXT UNIQUE)")
+    db.execute("CREATE TABLE IF NOT EXISTS runs (seq INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, "
+               "total INTEGER NOT NULL CHECK(total > 0), known INTEGER NOT NULL CHECK(known BETWEEN 0 AND total))")
+    # Keep historical answers after cards are deleted; the dashboard joins current cards for rankings.
+    db.execute("CREATE TABLE IF NOT EXISTS answers (run_id TEXT NOT NULL, card_id TEXT NOT NULL, "
+               "known INTEGER NOT NULL CHECK(known IN (0, 1)), PRIMARY KEY(run_id, card_id))")
+    db.execute("CREATE INDEX IF NOT EXISTS answers_card ON answers(card_id)")
+    db.execute("CREATE TABLE IF NOT EXISTS seeds (id TEXT PRIMARY KEY)")
+    if seed and not db.execute("SELECT 1 FROM seeds WHERE id=?", (IELTS_SEED_ID,)).fetchone():
+        cards = json.loads(Path(__file__).with_name("ielts100.json").read_text(encoding="utf-8"))
+        if len(cards) != 100:
+            raise ValueError("IELTS starter set must contain 100 entries.")
+        db.executemany("INSERT INTO cards(id, front, back) VALUES (?, ?, ?)", (
+            (uuid5(IELTS_NAMESPACE, card["front"]).hex, card["front"], card["back"]) for card in reversed(cards)
+        ))
+        db.execute("INSERT INTO seeds(id) VALUES (?)", (IELTS_SEED_ID,))
+
+
+def run_summary(total, known):
+    return RunSummary(total=total, known=known, unknown=total-known)
+
+
+def ranking(db, known):
+    return [RankedCard(**dict(row)) for row in db.execute(
+        "SELECT cards.front, COUNT(*) AS count FROM answers JOIN cards ON cards.id=answers.card_id "
+        "WHERE answers.known=? GROUP BY cards.id ORDER BY count DESC, cards.front COLLATE NOCASE, cards.id LIMIT 5",
+        (known,)
+    )]
+
+
+def create_app(db_path=None, s3=None, bucket=None, *, seed=None):
+    if seed is None:
+        seed = os.getenv("NEARDEFINE_SEED_IELTS", "1") != "0"
     path = Path(db_path or os.getenv("NEARDEFINE_DB", "data/cards.sqlite3"))
     bucket = bucket or os.getenv("S3_BUCKET", "neardefine")
     if s3 is None:
@@ -71,8 +140,7 @@ def create_app(db_path=None, s3=None, bucket=None):
     async def lifespan(_app):
         path.parent.mkdir(parents=True, exist_ok=True)
         with database(path) as db:
-            db.execute("CREATE TABLE IF NOT EXISTS cards (seq INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, "
-                       "front TEXT NOT NULL, back TEXT NOT NULL, image_key TEXT UNIQUE)")
+            migrate(db, seed)
         try:
             s3.head_bucket(Bucket=bucket)
         except ClientError as error:
@@ -102,6 +170,43 @@ def create_app(db_path=None, s3=None, bucket=None):
     @app.get("/api/health")
     def health():
         return {"status": "ok"}
+
+    @app.post("/api/runs", response_model=RunSummary, status_code=201)
+    def save_run(run: CompletedRun):
+        run_id = run.id.hex
+        answers = {a.card_id: a.known for a in run.answers}
+        if len(answers) != len(run.answers):
+            raise HTTPException(422, "Each card can be scored only once per run.")
+        summary = run_summary(len(answers), sum(answers.values()))
+        with database(path) as db:
+            db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT 1 FROM runs WHERE id=?", (run_id,)).fetchone():
+                saved = dict(db.execute("SELECT card_id, known FROM answers WHERE run_id=?", (run_id,)))
+                if saved != answers:
+                    raise HTTPException(409, "This run ID already has different answers.")
+                return summary
+            db.execute("INSERT INTO runs(id, total, known) VALUES (?, ?, ?)",
+                       (run_id, summary.total, summary.known))
+            db.executemany("INSERT INTO answers(run_id, card_id, known) VALUES (?, ?, ?)",
+                           ((run_id, card_id, known) for card_id, known in answers.items()))
+        return summary
+
+    @app.get("/api/stats", response_model=Statistics)
+    def statistics():
+        with database(path) as db:
+            db.execute("BEGIN")
+            totals = db.execute(
+                "SELECT COUNT(*) AS total_runs, COUNT(CASE WHEN known*2 > total THEN 1 END) AS above_half, "
+                "COUNT(CASE WHEN known*2 < total THEN 1 END) AS below_half, "
+                "COUNT(CASE WHEN known*2 = total THEN 1 END) AS at_half FROM runs"
+            ).fetchone()
+            last = db.execute("SELECT total, known FROM runs ORDER BY seq DESC LIMIT 1").fetchone()
+            enough = db.execute(
+                "SELECT COUNT(DISTINCT card_id) FROM answers JOIN cards ON cards.id=answers.card_id"
+            ).fetchone()[0] >= 5
+            return Statistics(**dict(totals), last_run=run_summary(*last) if last else None,
+                              top_known=ranking(db, True) if enough else [],
+                              top_unknown=ranking(db, False) if enough else [])
 
     @app.get("/api/cards", response_model=list[Card])
     def list_cards():

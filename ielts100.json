@@ -1,0 +1,402 @@
+[
+  {
+    "front": "assess [əˈses]",
+    "back": "To judge the quality, value, or extent of something.\n\nsyns:\n- evaluate\n- appraise\n- judge\n\ne.g.:\n- The researchers will ...... the impact of the new policy.\n- Teachers use several methods to ...... students’ progress."
+  },
+  {
+    "front": "analyse [ˈænəlaɪz]",
+    "back": "To examine something in detail to understand it better.\n\nsyns:\n- examine\n- study\n- investigate\n\ne.g.:\n- The report will ....... changes in household spending.\n- Students were asked to ....... the survey results."
+  },
+  {
+    "front": "indicate [ˈɪndɪkeɪt]",
+    "back": "To show that something is true, likely, or present.\n\nsyns:\n- show\n- signal\n- suggest\n\ne.g.:\n- The figures ........ a shift towards renewable energy.\n- These results ........ that fewer people drive to work."
+  },
+  {
+    "front": "demonstrate [ˈdemənstreɪt]",
+    "back": "To show clearly that something is true or possible.\n\nsyns:\n- show\n- establish\n- illustrate\n\ne.g.:\n- The findings ........... the importance of early support.\n- The trials ........... that the method can work at scale."
+  },
+  {
+    "front": "identify [aɪˈdentɪfaɪ]",
+    "back": "To discover or recognise what something is.\n\nsyns:\n- recognise\n- pinpoint\n- determine\n\ne.g.:\n- The study aims to ........ the main causes of stress.\n- Doctors try to ........ symptoms at an early stage."
+  },
+  {
+    "front": "estimate [ˈestɪmeɪt]",
+    "back": "To make an approximate judgement of an amount or value.\n\nsyns:\n- approximate\n- calculate roughly\n- gauge\n\ne.g.:\n- Officials must ........ future demand for housing.\n- Researchers can ........ the cost of the new system."
+  },
+  {
+    "front": "measure [ˈmeʒə]",
+    "back": "To find the size, amount, or degree of something.\n\nsyns:\n- quantify\n- gauge\n- determine\n\ne.g.:\n- The team will ....... air pollution near schools.\n- It is difficult to ....... the long-term effects of stress."
+  },
+  {
+    "front": "compare [kəmˈpeə]",
+    "back": "To examine things in order to see how they are similar or different.\n\nsyns:\n- contrast\n- set side by side\n- draw parallels between\n\ne.g.:\n- The chart lets readers ....... figures from two regions.\n- The authors ....... rural and urban travel habits."
+  },
+  {
+    "front": "interpret [ɪnˈtɜːprɪt]",
+    "back": "To explain or understand the meaning of something.\n\nsyns:\n- explain\n- make sense of\n- construe\n\ne.g.:\n- It takes experience to ......... these results correctly.\n- Different researchers may ......... the same data in different ways."
+  },
+  {
+    "front": "obtain [əbˈteɪn]",
+    "back": "To get something through effort or a deliberate action.\n\nsyns:\n- get\n- acquire\n- secure\n\ne.g.:\n- Students must ...... permission to access the records.\n- The team hopes to ...... reliable data from several sources."
+  },
+  {
+    "front": "approach [əˈprəʊtʃ]",
+    "back": "A way of dealing with a task or problem.\n\nsyns:\n- method\n- strategy\n- technique\n\ne.g.:\n- The school adopted a different ........ to teaching maths.\n- This ........ to recycling has cut household waste."
+  },
+  {
+    "front": "aspect [ˈæspekt]",
+    "back": "One part or feature of a situation, idea, or thing.\n\nsyns:\n- feature\n- element\n- facet\n\ne.g.:\n- Cost is an important ...... of the debate.\n- The essay focuses on one ...... of city life."
+  },
+  {
+    "front": "factor [ˈfæktə]",
+    "back": "Something that contributes to a result or situation.\n\nsyns:\n- influence\n- contributor\n- determinant\n\ne.g.:\n- Cost is a major ...... in students’ decisions.\n- A lack of buses was one ...... behind the decline."
+  },
+  {
+    "front": "issue [ˈɪʃuː]",
+    "back": "An important subject or problem that people discuss.\n\nsyns:\n- matter\n- topic\n- concern\n\ne.g.:\n- Affordable housing remains a major ..... in the capital.\n- The essay examines the ..... of food waste."
+  },
+  {
+    "front": "evidence [ˈevɪdəns]",
+    "back": "Facts or information that support a conclusion.\n\nsyns:\n- proof\n- supporting data\n- corroboration\n\ne.g.:\n- There is little ........ that the policy reduced crime.\n- The report presents ........ from three independent studies."
+  },
+  {
+    "front": "outcome [ˈaʊtkʌm]",
+    "back": "The final result of a process or action.\n\nsyns:\n- result\n- consequence\n- end result\n\ne.g.:\n- The ....... of the trial was better than expected.\n- The long-term ....... depends on public support."
+  },
+  {
+    "front": "impact [ˈɪmpækt]",
+    "back": "A strong effect that something has on a person or situation.\n\nsyns:\n- effect\n- influence\n- consequence\n\ne.g.:\n- The ...... of rising rent is greatest among young adults.\n- The study examined the ...... of noise on concentration."
+  },
+  {
+    "front": "benefit [ˈbenɪfɪt]",
+    "back": "A helpful effect or advantage.\n\nsyns:\n- advantage\n- gain\n- upside\n\ne.g.:\n- A major ....... of cycling is its low cost.\n- The main ....... of the change was shorter waiting times."
+  },
+  {
+    "front": "drawback [ˈdrɔːbæk]",
+    "back": "A disadvantage of a choice, plan, or situation.\n\nsyns:\n- disadvantage\n- downside\n- shortcoming\n\ne.g.:\n- One ........ of remote work is social isolation.\n- High installation costs are a ........ of the system."
+  },
+  {
+    "front": "challenge [ˈtʃælɪndʒ]",
+    "back": "A difficult task or problem that requires effort.\n\nsyns:\n- difficulty\n- obstacle\n- hurdle\n\ne.g.:\n- Keeping graduates in the region is a real ..........\n- A greater ......... is finding enough trained staff."
+  },
+  {
+    "front": "trend [trend]",
+    "back": "A general direction in which a situation is developing.\n\nsyns:\n- tendency\n- pattern\n- movement\n\ne.g.:\n- The graph shows a downward ..... in car ownership.\n- A similar ..... can be seen in smaller towns."
+  },
+  {
+    "front": "proportion [prəˈpɔːʃən]",
+    "back": "A part of a total, considered in relation to the whole.\n\nsyns:\n- share\n- fraction\n- portion\n\ne.g.:\n- A small .......... of workers commute by train.\n- The .......... of students renting privately fell last year."
+  },
+  {
+    "front": "increase [ɪnˈkriːs]",
+    "back": "To become or make something greater in size or amount.\n\nsyns:\n- rise\n- grow\n- expand\n\ne.g.:\n- The number of subscribers may ........ next year.\n- Demand tends to ........ in the summer months."
+  },
+  {
+    "front": "decline [dɪˈklaɪn]",
+    "back": "To become smaller, fewer, or weaker over time.\n\nsyns:\n- fall\n- decrease\n- drop\n\ne.g.:\n- Sales began to ....... after the price rise.\n- The local bird population may ....... without protection."
+  },
+  {
+    "front": "fluctuate [ˈflʌktʃueɪt]",
+    "back": "To rise and fall repeatedly rather than stay constant.\n\nsyns:\n- vary\n- oscillate\n- swing\n\ne.g.:\n- Electricity prices ......... throughout the year.\n- Visitor numbers ......... from month to month."
+  },
+  {
+    "front": "peak [piːk]",
+    "back": "The highest level or point reached.\n\nsyns:\n- maximum\n- high point\n- pinnacle\n\ne.g.:\n- Demand reached a .... in July.\n- At its ...., the factory employed 800 people."
+  },
+  {
+    "front": "stable [ˈsteɪbəl]",
+    "back": "Not changing much over a period of time.\n\nsyns:\n- steady\n- constant\n- consistent\n\ne.g.:\n- The birth rate remained ...... for a decade.\n- Prices are more ...... now than they were last year."
+  },
+  {
+    "front": "gradual [ˈɡrædʒuəl]",
+    "back": "Happening slowly in steps rather than all at once.\n\nsyns:\n- progressive\n- incremental\n- stepwise\n\ne.g.:\n- The chart shows a ....... rise in internet use.\n- A ....... change is less disruptive for staff."
+  },
+  {
+    "front": "significant [sɪɡˈnɪfɪkənt]",
+    "back": "Large or important enough to deserve attention.\n\nsyns:\n- substantial\n- considerable\n- notable\n\ne.g.:\n- The two regions show a ........... difference in income.\n- Cheaper tickets led to a ........... rise in passenger numbers."
+  },
+  {
+    "front": "substantial [səbˈstænʃəl]",
+    "back": "Large in amount, size, or degree.\n\nsyns:\n- considerable\n- sizeable\n- major\n\ne.g.:\n- The city needs a ........... investment in public transport.\n- The scheme produced a ........... reduction in waste."
+  },
+  {
+    "front": "relatively [ˈrelətɪvli]",
+    "back": "To a certain degree when compared with something else.\n\nsyns:\n- comparatively\n- by comparison\n- in relative terms\n\ne.g.:\n- Rents are .......... low outside the city centre.\n- The early stages of the course are .......... easy."
+  },
+  {
+    "front": "approximately [əˈprɒksɪmətli]",
+    "back": "Close to an exact number or amount but not exactly equal.\n\nsyns:\n- about\n- roughly\n- around\n\ne.g.:\n- The journey takes ............. forty minutes.\n- The town has ............. 20,000 residents."
+  },
+  {
+    "front": "maintain [meɪnˈteɪn]",
+    "back": "To keep something at the same level or in the same condition.\n\nsyns:\n- preserve\n- sustain\n- keep up\n\ne.g.:\n- The aim is to ........ a steady supply of clean water.\n- Schools must ........ high standards as enrolment grows."
+  },
+  {
+    "front": "enhance [ɪnˈhɑːns]",
+    "back": "To improve the quality, value, or effectiveness of something.\n\nsyns:\n- improve\n- strengthen\n- upgrade\n\ne.g.:\n- The new equipment could ....... the quality of care.\n- More shade would ....... the experience of people walking downtown."
+  },
+  {
+    "front": "reduce [rɪˈdjuːs]",
+    "back": "To make an amount, level, or size smaller.\n\nsyns:\n- decrease\n- lower\n- cut\n\ne.g.:\n- More frequent buses could ...... traffic congestion.\n- Factories can ...... water use by collecting rainwater."
+  },
+  {
+    "front": "prevent [prɪˈvent]",
+    "back": "To stop something from happening.\n\nsyns:\n- avert\n- forestall\n- stop\n\ne.g.:\n- Better drainage can ....... flooding in low areas.\n- Early treatment may ....... further complications."
+  },
+  {
+    "front": "contribute [kənˈtrɪbjuːt]",
+    "back": "To help produce a particular result.\n\nsyns:\n- help cause\n- play a part in\n- add to\n\ne.g.:\n- Poor lighting can .......... to accidents.\n- Several factors .......... to high energy use."
+  },
+  {
+    "front": "promote [prəˈməʊt]",
+    "back": "To encourage or support the growth of something.\n\nsyns:\n- foster\n- encourage\n- advance\n\ne.g.:\n- Libraries can ....... reading among young children.\n- The scheme aims to ....... healthier eating."
+  },
+  {
+    "front": "enable [ɪˈneɪbəl]",
+    "back": "To make it possible for someone to do something.\n\nsyns:\n- allow\n- empower\n- equip\n\ne.g.:\n- Cheaper devices ...... more families to get online.\n- Ramps ...... wheelchair users to enter independently."
+  },
+  {
+    "front": "require [rɪˈkwaɪə]",
+    "back": "To need something in order to happen or be done.\n\nsyns:\n- need\n- necessitate\n- call for\n\ne.g.:\n- Older buildings often ....... extensive repairs.\n- The changes will ....... approval from the council."
+  },
+  {
+    "front": "implement [ˈɪmplɪment]",
+    "back": "To put a plan, policy, or decision into practice.\n\nsyns:\n- execute\n- carry out\n- put into effect\n\ne.g.:\n- The council will ......... the policy next year.\n- Small companies may struggle to ......... the new rules."
+  },
+  {
+    "front": "adapt [əˈdæpt]",
+    "back": "To change something to make it suitable for a new purpose or situation.\n\nsyns:\n- modify\n- adjust\n- tailor\n\ne.g.:\n- Teachers can ..... the lesson for younger learners.\n- The city must ..... its transport plan to meet new needs."
+  },
+  {
+    "front": "allocate [ˈæləkeɪt]",
+    "back": "To assign something for a specific purpose or recipient.\n\nsyns:\n- assign\n- set aside\n- designate\n\ne.g.:\n- Officials should ........ more money to rural clinics.\n- The timetable must ........ enough time for revision."
+  },
+  {
+    "front": "establish [ɪˈstæblɪʃ]",
+    "back": "To create something that is intended to last.\n\nsyns:\n- found\n- set up\n- institute\n\ne.g.:\n- The university plans to ......... a new research centre.\n- The council decided to ......... a fund for apprentices."
+  },
+  {
+    "front": "expand [ɪkˈspænd]",
+    "back": "To grow or make something larger in size or scope.\n\nsyns:\n- extend\n- enlarge\n- broaden\n\ne.g.:\n- The city plans to ...... its bus network.\n- The business hopes to ...... its operations abroad."
+  },
+  {
+    "front": "emerge [ɪˈmɜːdʒ]",
+    "back": "To become known or noticeable.\n\nsyns:\n- appear\n- surface\n- come to light\n\ne.g.:\n- New patterns may ...... as more data become available.\n- Fresh concerns began to ...... after the public meeting."
+  },
+  {
+    "front": "address [əˈdres]",
+    "back": "To give attention to a problem and try to solve it.\n\nsyns:\n- tackle\n- deal with\n- attend to\n\ne.g.:\n- The plan fails to ....... the causes of overcrowding.\n- Cities need to ....... rising levels of air pollution."
+  },
+  {
+    "front": "imply [ɪmˈplaɪ]",
+    "back": "To communicate an idea without saying it directly.\n\nsyns:\n- suggest\n- hint at\n- insinuate\n\ne.g.:\n- The findings ..... that the policy needs revision.\n- The results do not necessarily ..... that the treatment failed."
+  },
+  {
+    "front": "justify [ˈdʒʌstɪfaɪ]",
+    "back": "To provide good reasons for a choice or action.\n\nsyns:\n- defend\n- substantiate\n- give grounds for\n\ne.g.:\n- The government must ....... the additional expense.\n- The expected savings may ....... the initial investment."
+  },
+  {
+    "front": "argue [ˈɑːɡjuː]",
+    "back": "To give reasons in support of a view or claim.\n\nsyns:\n- contend\n- maintain\n- make the case\n\ne.g.:\n- Some experts ..... that free public transport would reduce traffic.\n- The authors ..... that the evidence is not strong enough."
+  },
+  {
+    "front": "assume [əˈsjuːm]",
+    "back": "To accept something as true without checking or proving it.\n\nsyns:\n- suppose\n- presume\n- take for granted\n\ne.g.:\n- Many people ...... that private cars are faster than buses.\n- We should not ...... that all students have internet access."
+  },
+  {
+    "front": "acknowledge [əkˈnɒlɪdʒ]",
+    "back": "To accept or admit that something is true or exists.\n\nsyns:\n- admit\n- recognise\n- concede\n\ne.g.:\n- The writers ........... that their sample was small.\n- We must ........... the risks of relying on one supplier."
+  },
+  {
+    "front": "emphasise [ˈemfəsaɪz]",
+    "back": "To draw attention to something because it is important.\n\nsyns:\n- stress\n- highlight\n- underline\n\ne.g.:\n- The guidelines ......... the importance of sleep.\n- Both speakers ......... the need for better training."
+  },
+  {
+    "front": "consider [kənˈsɪdə]",
+    "back": "To think carefully about something before reaching a decision.\n\nsyns:\n- weigh\n- think over\n- reflect on\n\ne.g.:\n- The council will ........ several options before voting.\n- Applicants should ........ the cost of living in each city."
+  },
+  {
+    "front": "prioritise [praɪˈɒrətaɪz]",
+    "back": "To treat something as more important or urgent than other things.\n\nsyns:\n- favour\n- put first\n- give precedence to\n\ne.g.:\n- Hospitals must .......... the most urgent cases.\n- The policy will .......... access in rural areas."
+  },
+  {
+    "front": "affordable [əˈfɔːdəbəl]",
+    "back": "Priced low enough for people to be able to pay for it.\n\nsyns:\n- inexpensive\n- reasonably priced\n- economical\n\ne.g.:\n- The council plans to build more .......... homes.\n- The university offers .......... meals on campus."
+  },
+  {
+    "front": "accessible [əkˈsesəbəl]",
+    "back": "Easy for the intended people to reach or use.\n\nsyns:\n- reachable\n- available\n- usable\n\ne.g.:\n- The new website is more .......... to screen reader users.\n- The clinic should be .......... by public transport."
+  },
+  {
+    "front": "essential [ɪˈsenʃəl]",
+    "back": "Needed for something to happen or work properly.\n\nsyns:\n- necessary\n- indispensable\n- vital\n\ne.g.:\n- Clean water is ......... for good health.\n- Reliable data are ......... for effective planning."
+  },
+  {
+    "front": "adequate [ˈædɪkwət]",
+    "back": "Enough to meet a particular need or standard.\n\nsyns:\n- sufficient\n- satisfactory\n- acceptable\n\ne.g.:\n- The shelter has ........ space for thirty people.\n- Staff received ........ training before the launch."
+  },
+  {
+    "front": "reliable [rɪˈlaɪəbəl]",
+    "back": "Able to be trusted to work well or be accurate.\n\nsyns:\n- dependable\n- trustworthy\n- consistent\n\ne.g.:\n- The town needs a more ........ bus service.\n- Small samples may not produce ........ estimates."
+  },
+  {
+    "front": "relevant [ˈreləvənt]",
+    "back": "Directly connected to what is being discussed or done.\n\nsyns:\n- pertinent\n- applicable\n- related\n\ne.g.:\n- Candidates should provide examples that are ........ to the role.\n- The author did not cite any ........ studies."
+  },
+  {
+    "front": "widespread [ˈwaɪdspred]",
+    "back": "Existing in many places or affecting many people.\n\nsyns:\n- prevalent\n- common\n- extensive\n\ne.g.:\n- Smartphone use is .......... among young adults.\n- The reform drew .......... criticism from teachers."
+  },
+  {
+    "front": "diverse [daɪˈvɜːs]",
+    "back": "Made up of many different types or kinds.\n\nsyns:\n- varied\n- mixed\n- heterogeneous\n\ne.g.:\n- The city has a ....... population.\n- The study included a ....... group of participants."
+  },
+  {
+    "front": "complex [ˈkɒmpleks]",
+    "back": "Made of several connected parts and hard to understand.\n\nsyns:\n- complicated\n- intricate\n- involved\n\ne.g.:\n- Housing shortages are a ....... problem.\n- The team developed a ....... model of river flows."
+  },
+  {
+    "front": "efficient [ɪˈfɪʃənt]",
+    "back": "Working well with little waste of time, energy, or resources.\n\nsyns:\n- economical\n- streamlined\n- resource-saving\n\ne.g.:\n- A more ......... heating system would lower household bills.\n- The clinic introduced an ......... system for booking appointments."
+  },
+  {
+    "front": "effective [ɪˈfektɪv]",
+    "back": "Successfully producing the intended result.\n\nsyns:\n- successful\n- efficacious\n- potent\n\ne.g.:\n- Public campaigns can be ......... in reducing food waste.\n- The treatment proved ......... against the infection."
+  },
+  {
+    "front": "feasible [ˈfiːzəbəl]",
+    "back": "Possible to do successfully in the circumstances.\n\nsyns:\n- practicable\n- workable\n- achievable\n\ne.g.:\n- A rail link may not be ........ on a small budget.\n- The study asked whether recycling at home was ........ in remote areas."
+  },
+  {
+    "front": "sustainable [səˈsteɪnəbəl]",
+    "back": "Able to continue over time without exhausting resources or seriously damaging the environment.\n\nsyns:\n- renewable\n- environmentally sound\n- resource-conscious\n\ne.g.:\n- The city is investing in more ........... transport.\n- Local farms are trying to adopt ........... methods."
+  },
+  {
+    "front": "temporary [ˈtempərəri]",
+    "back": "Lasting only for a limited time.\n\nsyns:\n- short-term\n- interim\n- provisional\n\ne.g.:\n- A ......... bridge was built after the flood.\n- The university found ......... accommodation for the students."
+  },
+  {
+    "front": "permanent [ˈpɜːmənənt]",
+    "back": "Lasting indefinitely rather than for a limited time.\n\nsyns:\n- lasting\n- enduring\n- long-term\n\ne.g.:\n- The move could create ......... jobs in the region.\n- Researchers disagree on whether the damage is .........."
+  },
+  {
+    "front": "urban [ˈɜːbən]",
+    "back": "Relating to a town or city.\n\nsyns:\n- municipal\n- metropolitan\n- city-based\n\ne.g.:\n- Access to public parks varies across ..... areas.\n- Traffic noise is often higher in ..... neighbourhoods."
+  },
+  {
+    "front": "rural [ˈrʊərəl]",
+    "back": "Relating to the countryside rather than a town or city.\n\nsyns:\n- countryside-based\n- non-urban\n- country\n\ne.g.:\n- The nearest hospital is far from many ..... communities.\n- Fewer buses serve ..... areas at weekends."
+  },
+  {
+    "front": "environment [ɪnˈvaɪrənmənt]",
+    "back": "The natural world and the conditions in which living things exist.\n\nsyns:\n- natural world\n- surroundings\n- ecosystem\n\ne.g.:\n- Industrial waste can harm the ............\n- Consumers are increasingly concerned about the ............"
+  },
+  {
+    "front": "resource [rɪˈzɔːs]",
+    "back": "A supply or asset available for people to use.\n\nsyns:\n- asset\n- supply\n- reserve\n\ne.g.:\n- Fresh water is a limited ........ in dry regions.\n- The online archive is a valuable ........ for students."
+  },
+  {
+    "front": "consumption [kənˈsʌmpʃən]",
+    "back": "The use of goods, energy, or other resources.\n\nsyns:\n- use\n- usage\n- expenditure\n\ne.g.:\n- Household electricity ........... peaks in winter.\n- The city wants to cut water ........... by ten percent."
+  },
+  {
+    "front": "emission [ɪˈmɪʃən]",
+    "back": "The act of releasing gas, heat, light, or another substance.\n\nsyns:\n- release\n- discharge\n- output\n\ne.g.:\n- The new rules limit the ........ of nitrogen oxides.\n- The process results in the ........ of carbon dioxide."
+  },
+  {
+    "front": "renewable [rɪˈnjuːəbəl]",
+    "back": "Able to be naturally replaced within a relatively short period.\n\nsyns:\n- replenishable\n- naturally replaceable\n- regenerable\n\ne.g.:\n- Wind is a ......... source of energy.\n- The company buys electricity from ......... sources."
+  },
+  {
+    "front": "conservation [ˌkɒnsəˈveɪʃən]",
+    "back": "The protection of wildlife or natural resources from loss or damage.\n\nsyns:\n- preservation\n- protection\n- safeguarding\n\ne.g.:\n- Wetland ............ helps protect migratory birds.\n- Tourism can help fund wildlife ............ projects."
+  },
+  {
+    "front": "innovation [ˌɪnəˈveɪʃən]",
+    "back": "The introduction of a new method, product, or idea.\n\nsyns:\n- novel development\n- breakthrough\n- new approach\n\ne.g.:\n- Public funding can encourage .......... in clean energy.\n- The company built its reputation on technical ..........."
+  },
+  {
+    "front": "infrastructure [ˈɪnfrəstrʌktʃə]",
+    "back": "The basic physical systems that allow an area or organisation to operate.\n\nsyns:\n- basic facilities\n- public works\n- essential systems\n\ne.g.:\n- The flood damaged road and rail ...............\n- Reliable digital .............. is essential for remote work."
+  },
+  {
+    "front": "investment [ɪnˈvestmənt]",
+    "back": "Money, time, or effort used now to achieve a future benefit.\n\nsyns:\n- funding\n- capital commitment\n- allocation\n\ne.g.:\n- The project requires major public ...........\n- Teacher training is an .......... in better education."
+  },
+  {
+    "front": "employment [ɪmˈplɔɪmənt]",
+    "back": "The state of having paid work.\n\nsyns:\n- paid work\n- occupation\n- work\n\ne.g.:\n- Many graduates find .......... within six months.\n- Seasonal tourism provides .......... for local residents."
+  },
+  {
+    "front": "income [ˈɪnkʌm]",
+    "back": "Money received regularly from work or other sources.\n\nsyns:\n- earnings\n- pay\n- revenue\n\ne.g.:\n- Rent accounts for a large share of household .......\n- Many families rely on a second source of ......."
+  },
+  {
+    "front": "poverty [ˈpɒvəti]",
+    "back": "The condition of not having enough money for basic needs.\n\nsyns:\n- deprivation\n- hardship\n- destitution\n\ne.g.:\n- Stable employment can help families escape ........\n- The study links childhood ....... to poorer health."
+  },
+  {
+    "front": "inequality [ˌɪnɪˈkwɒləti]",
+    "back": "An unfair difference in resources, opportunities, or treatment.\n\nsyns:\n- disparity\n- inequity\n- imbalance\n\ne.g.:\n- Poor transport can worsen regional ...........\n- The policy was introduced to reduce income ..........."
+  },
+  {
+    "front": "opportunity [ˌɒpəˈtjuːnəti]",
+    "back": "A situation that makes it possible to do something.\n\nsyns:\n- chance\n- opening\n- prospect\n\ne.g.:\n- The course gives adults an ........... to learn new skills.\n- The project is an ........... to improve access to clean water."
+  },
+  {
+    "front": "participation [pɑːˌtɪsɪˈpeɪʃən]",
+    "back": "The act of taking part in an activity or process.\n\nsyns:\n- involvement\n- engagement\n- active contribution\n\ne.g.:\n- The school encourages ............. in after-school clubs.\n- Higher voter ............. can give the result greater legitimacy."
+  },
+  {
+    "front": "achievement [əˈtʃiːvmənt]",
+    "back": "Something accomplished successfully through effort.\n\nsyns:\n- accomplishment\n- success\n- attainment\n\ne.g.:\n- Completing a degree while working is a major ............\n- Reducing waiting times was the team’s greatest ............"
+  },
+  {
+    "front": "awareness [əˈweənəs]",
+    "back": "Knowledge or understanding that something exists or matters.\n\nsyns:\n- recognition\n- understanding\n- consciousness\n\ne.g.:\n- The campaign raised ......... of the risks of smoking.\n- Schools can improve ......... of online privacy."
+  },
+  {
+    "front": "responsibility [rɪˌspɒnsəˈbɪləti]",
+    "back": "A duty to deal with something or look after someone.\n\nsyns:\n- duty\n- obligation\n- commitment\n\ne.g.:\n- The council has .............. for public parks.\n- Parents and schools share .............. for children’s safety."
+  },
+  {
+    "front": "regulation [ˌreɡjəˈleɪʃən]",
+    "back": "An official rule that controls how something is done.\n\nsyns:\n- rule\n- requirement\n- ordinance\n\ne.g.:\n- A new .......... limits noise near airports.\n- Businesses must comply with the revised ..........."
+  },
+  {
+    "front": "policy [ˈpɒləsi]",
+    "back": "An agreed set of principles or rules for making decisions.\n\nsyns:\n- guideline\n- framework\n- course of action\n\ne.g.:\n- The college has a clear ...... on late work.\n- The government announced a new housing ......."
+  },
+  {
+    "front": "initiative [ɪˈnɪʃətɪv]",
+    "back": "A new organised action intended to solve a problem or improve a situation.\n\nsyns:\n- scheme\n- programme\n- project\n\ne.g.:\n- A local .......... provides free meals during the holidays.\n- The recycling .......... started in three schools."
+  },
+  {
+    "front": "priority [praɪˈɒrəti]",
+    "back": "Something considered more important than other things.\n\nsyns:\n- chief concern\n- main objective\n- first consideration\n\ne.g.:\n- Safety must remain the top .........\n- Improving water quality is a ........ for the region."
+  },
+  {
+    "front": "alternative [ɔːlˈtɜːnətɪv]",
+    "back": "Another option that can be chosen instead.\n\nsyns:\n- substitute\n- replacement\n- other option\n\ne.g.:\n- Cycling is an ........... to taking the bus.\n- The factory needs an ........... to imported materials."
+  },
+  {
+    "front": "demand [dɪˈmɑːnd]",
+    "back": "The amount of a product or service that people want.\n\nsyns:\n- market need\n- consumer appetite\n- desire\n\ne.g.:\n- There is growing ...... for affordable housing.\n- The company struggled to meet rising ...... for its services."
+  },
+  {
+    "front": "supply [səˈplaɪ]",
+    "back": "An amount of something available for use.\n\nsyns:\n- stock\n- reserve\n- provision\n\ne.g.:\n- The village has a reliable ...... of clean water.\n- Storms can interrupt the ...... of electricity."
+  },
+  {
+    "front": "consequence [ˈkɒnsɪkwəns]",
+    "back": "Something that happens as a result of an action or event.\n\nsyns:\n- result\n- outcome\n- repercussion\n\ne.g.:\n- A likely ........... of higher fares is lower ridership.\n- One unintended ........... was an increase in food waste."
+  },
+  {
+    "front": "correlation [ˌkɒrəˈleɪʃən]",
+    "back": "A relationship in which two quantities or patterns tend to vary together.\n\nsyns:\n- association\n- link\n- statistical relationship\n\ne.g.:\n- The data show a ........... between income and access to healthcare.\n- A ........... does not prove that one factor causes the other."
+  },
+  {
+    "front": "perspective [pəˈspektɪv]",
+    "back": "A particular way of understanding or looking at a situation.\n\nsyns:\n- viewpoint\n- point of view\n- standpoint\n\ne.g.:\n- From a student’s ..........., flexible deadlines make sense.\n- The study explores the problem from a different ............"
+  }
+]

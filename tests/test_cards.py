@@ -19,7 +19,7 @@ def test_card_lifecycle(tmp_path):
     s3 = boto3.client("s3", region_name="us-east-1")
     path = tmp_path / "cards.sqlite"
     def app():
-        return create_app(path, s3, "test-cards")
+        return create_app(path, s3, "test-cards", seed=False)
     png = image_bytes()
     with TestClient(app()) as http:
         assert http.get("/api/cards").json() == []
@@ -43,7 +43,7 @@ def test_card_lifecycle(tmp_path):
 @mock_aws
 def test_validation_and_local_origin(tmp_path):
     s3 = boto3.client("s3", region_name="us-east-1")
-    with TestClient(create_app(tmp_path / "data.sqlite", s3, "test-cards")) as http:
+    with TestClient(create_app(tmp_path / "data.sqlite", s3, "test-cards", seed=False)) as http:
         assert http.post("/api/cards", data={"front": " ", "back": "ok"}).status_code == 422
         assert http.post("/api/cards", data={"front": "ok", "back": "ok"},
                          files={"image": ("x.png", b"not an image", "image/png")}).status_code == 422

@@ -5,6 +5,7 @@ services:
       - "127.0.0.1:${NEARDEFINE_PORT:-8091}:8000"
     environment:
       NEARDEFINE_DB: /data/cards.sqlite3
+      NEARDEFINE_SEED_IELTS: ${NEARDEFINE_SEED_IELTS:-1}
       S3_ENDPOINT: http://storage:8333
       S3_BUCKET: neardefine
       AWS_ACCESS_KEY_ID: ${NEARDEFINE_S3_USER:-neardefine-local}
