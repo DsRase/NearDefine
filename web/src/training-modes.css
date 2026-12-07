@@ -1,0 +1,8 @@
+.cleanup-dialog { width: min(540px, 94vw); max-width: none; max-height: 90dvh; overflow: auto }
+.cleanup-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px }
+.cleanup-heading h2 { margin: 0 }
+.cleanup-close { flex: 0 0 36px; width: 36px; height: 36px; padding: 0; font-size: 23px; line-height: 1; background: #472b38; color: #ffc0c7; border-color: #724052 }
+.cleanup-close:hover { background: #5a3242 }
+.cleanup-candidates li { grid-template-columns: minmax(0,1fr) max-content max-content; align-items: center }
+.cleanup-candidates li button { grid-column: auto }
+.study-mastered { color: var(--mint); font-weight: 650 }

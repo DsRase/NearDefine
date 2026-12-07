@@ -56,6 +56,7 @@ await page.route('**/api/**', async route => {
     if (deck.some(c => c.image_url === path)) return route.fulfill({ body: png, contentType: 'image/png' });
     return json({ detail: 'Not found' }, 404);
   }
+  if (path === '/api/categories' && method === 'GET') return json([]);
   if (path === '/api/cards' && method === 'GET') return json(deck);
   if (path === '/api/cards' && method === 'POST') {
     const body = request.postData() || '';
@@ -88,7 +89,12 @@ await page.route('**/api/**', async route => {
 try {
   const img = Buffer.from(process.env.SMOKE_PNG || png.toString('base64'), 'base64');
   await page.goto(url);
-  await page.getByText('Пока нет карточек.', { exact: false }).waitFor();
+  await page.getByRole('heading', { name: 'Все карточки (0)' }).waitFor();
+  const openUncategorized = async () => {
+    const group = page.getByRole('button', { name: /^Без категории/ });
+    if (await group.getAttribute('aria-expanded') === 'false') await group.click();
+  };
+  await openUncategorized();
   const collapsed = page.getByRole('button', { name: 'Статистика' });
   assert.equal(await collapsed.getAttribute('aria-expanded'), 'false');
   await collapsed.click();
@@ -108,7 +114,7 @@ try {
   assert.equal(await page.locator('.picker img').count(), 0);
   const added = await inBrowser('/api/cards', { method: 'POST', fields: second });
   assert.equal(added.status, 201);
-  await page.getByRole('button', { name: 'Обновить' }).click();
+  await page.getByRole('button', { name: 'Обновить: Без категории' }).click();
   await page.getByText(second.front, { exact: true }).waitFor();
   const thumbnails = page.locator('.list-image');
   assert.equal(await thumbnails.count(), 2);
@@ -116,7 +122,7 @@ try {
   await thumbnails.nth(1).locator('img').evaluate(el => el.decode());
 
   async function study(label, side, expected) {
-    await page.getByRole('button', { name: label }).click();
+    await page.getByRole('button', { name: label, exact: true }).click();
     const seen = [];
     for (let i = 0; i < expected.length; i++) {
       const pane = page.locator('.study-face');
@@ -161,6 +167,7 @@ try {
   await collapsed.click();
   await page.getByText('Ровно 50%: 2', { exact: true }).waitFor();
   assert.equal(await page.locator('.rankings').count(), 0);
+  await openUncategorized();
   const list = (await inBrowser('/api/cards')).data;
   const imgPath = list.find(x => x.front === card.front).image_url;
   await page.getByRole('button', { name: 'Удалить карточку: ' + card.front }).click();
@@ -172,7 +179,7 @@ try {
   assert.equal((await inBrowser(imgPath)).status, 404);
   await study('Сначала лицевая', 'front', [second.front]);
   await collapsed.click();
-  await page.getByText('Больше 50%: 1', { exact: true }).waitFor();
+  await page.getByText('> 50%: 1', { exact: true }).waitFor();
   assert.equal(await page.locator('.stats .score-percent').textContent(), '100%');
   console.log(`Browser smoke passed (${mock ? 'mock API' : 'live isolated backend'}): image input and thumbnail layout, repeat flips, tilt reset, both study modes, retry, dashboard, deletion.`);
 } finally { await browser.close(); }

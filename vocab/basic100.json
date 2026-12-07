@@ -1,0 +1,402 @@
+[
+  {
+    "front": "go [ɡəʊ]",
+    "back": "To move or travel to another place.\n\nsyns:\n- travel\n- head\n- make your way\n\ne.g.:\n- I usually .. home at six.\n- Let's .. to the park."
+  },
+  {
+    "front": "come [kʌm]",
+    "back": "To move towards the speaker or another meeting point.\n\nsyns:\n- approach\n- head over\n- make your way here\n\ne.g.:\n- Can you .... here for a minute?\n- Did you .... by bus?"
+  },
+  {
+    "front": "get [ɡet]",
+    "back": "To receive or obtain something.\n\nsyns:\n- receive\n- obtain\n- pick up\n\ne.g.:\n- Did you ... my message?\n- Where can I ... a bus ticket?"
+  },
+  {
+    "front": "make [meɪk]",
+    "back": "To create or prepare something.\n\nsyns:\n- create\n- produce\n- prepare\n\ne.g.:\n- I'll .... us some tea.\n- Can we .... a list first?"
+  },
+  {
+    "front": "do [duː]",
+    "back": "To carry out an activity or piece of work.\n\nsyns:\n- carry out\n- perform\n- complete\n\ne.g.:\n- I need to .. some work first.\n- Can you .. this exercise with me?"
+  },
+  {
+    "front": "take [teɪk]",
+    "back": "To carry or move something to another place.\n\nsyns:\n- carry\n- bring along\n- transport\n\ne.g.:\n- Please .... this bag upstairs.\n- I'll .... an umbrella with me."
+  },
+  {
+    "front": "give [ɡɪv]",
+    "back": "To pass something to another person.\n\nsyns:\n- hand\n- pass\n- offer\n\ne.g.:\n- Could you .... me a pen?\n- I'll .... you my spare key."
+  },
+  {
+    "front": "put [pʊt]",
+    "back": "To place something in a particular position.\n\nsyns:\n- place\n- set\n- position\n\ne.g.:\n- Please ... your bag on the chair.\n- Where should I ... the milk?"
+  },
+  {
+    "front": "keep [kiːp]",
+    "back": "To continue to have something and not give or throw it away.\n\nsyns:\n- retain\n- hold on to\n- save\n\ne.g.:\n- Can I .... this photo?\n- You can .... the change."
+  },
+  {
+    "front": "bring [brɪŋ]",
+    "back": "To carry someone or something to the place being discussed.\n\nsyns:\n- carry here\n- take along\n- come with\n\ne.g.:\n- Can you ..... a towel to the pool?\n- Please ..... your ID tomorrow."
+  },
+  {
+    "front": "find [faɪnd]",
+    "back": "To discover where someone or something is.\n\nsyns:\n- locate\n- spot\n- track down\n\ne.g.:\n- I can't .... my keys.\n- Did you .... the hotel easily?"
+  },
+  {
+    "front": "look [lʊk]",
+    "back": "To direct your eyes towards something.\n\nsyns:\n- glance\n- peer\n- turn your eyes\n\ne.g.:\n- Can you .... at this picture?\n- Don't .... down!"
+  },
+  {
+    "front": "see [siː]",
+    "back": "To notice something with your eyes.\n\nsyns:\n- spot\n- notice\n- catch sight of\n\ne.g.:\n- Can you ... the sign from here?\n- I can ... the sea from my room."
+  },
+  {
+    "front": "watch [wɒtʃ]",
+    "back": "To look at someone or something for a period of time.\n\nsyns:\n- observe\n- view\n- look at\n\ne.g.:\n- Do you want to ..... a film tonight?\n- We sat down to ..... the sunset."
+  },
+  {
+    "front": "hear [hɪə]",
+    "back": "To notice a sound with your ears.\n\nsyns:\n- pick up\n- detect\n- make out\n\ne.g.:\n- Can you .... me now?\n- I could .... music from next door."
+  },
+  {
+    "front": "listen [ˈlɪsən]",
+    "back": "To deliberately pay attention to a sound or speaker.\n\nsyns:\n- pay attention\n- tune in\n- lend an ear\n\ne.g.:\n- I like to ...... to music on the bus.\n- Please ...... to what she's saying."
+  },
+  {
+    "front": "say [seɪ]",
+    "back": "To express something using words.\n\nsyns:\n- state\n- utter\n- express\n\ne.g.:\n- Did he ... yes?\n- What did you ... to Maya?"
+  },
+  {
+    "front": "tell [tel]",
+    "back": "To give someone information in words.\n\nsyns:\n- inform\n- let someone know\n- pass on\n\ne.g.:\n- Please .... me your name.\n- I'll .... you what happened."
+  },
+  {
+    "front": "talk [tɔːk]",
+    "back": "To have a conversation with someone.\n\nsyns:\n- speak\n- chat\n- have a conversation\n\ne.g.:\n- Can we .... after lunch?\n- I often .... to my neighbour on the bus."
+  },
+  {
+    "front": "ask [ɑːsk]",
+    "back": "To put a question to someone.\n\nsyns:\n- question\n- enquire\n- put a question to\n\ne.g.:\n- Can I ... you something?\n- Let's ... a member of staff."
+  },
+  {
+    "front": "answer [ˈɑːnsə]",
+    "back": "To say or write something in reply.\n\nsyns:\n- reply\n- respond\n- give a response\n\ne.g.:\n- Can you ...... my question?\n- She didn't ...... when I asked about the trip."
+  },
+  {
+    "front": "know [nəʊ]",
+    "back": "To have a fact or piece of information in your mind.\n\nsyns:\n- be aware of\n- be informed about\n- be familiar with\n\ne.g.:\n- Do you .... her phone number?\n- I don't .... what time it starts."
+  },
+  {
+    "front": "think [θɪŋk]",
+    "back": "To have a particular opinion or belief.\n\nsyns:\n- believe\n- reckon\n- be of the opinion\n\ne.g.:\n- I ..... we're on the wrong bus.\n- What do you ..... of this colour?"
+  },
+  {
+    "front": "understand [ˌʌndəˈstænd]",
+    "back": "To know what something means.\n\nsyns:\n- grasp\n- get\n- make sense of\n\ne.g.:\n- I don't .......... this word.\n- Do you .......... what he means?"
+  },
+  {
+    "front": "remember [rɪˈmembə]",
+    "back": "To bring a fact or past event back into your mind.\n\nsyns:\n- recall\n- recollect\n- bring to mind\n\ne.g.:\n- Do you ........ my cousin Leo?\n- I can't ........ where I parked."
+  },
+  {
+    "front": "forget [fəˈɡet]",
+    "back": "To fail to remember something.\n\nsyns:\n- not recall\n- not remember\n- lose track of\n\ne.g.:\n- How could I ...... your birthday?\n- I always ...... his name."
+  },
+  {
+    "front": "mean [miːn]",
+    "back": "To express or represent a particular idea.\n\nsyns:\n- signify\n- stand for\n- refer to\n\ne.g.:\n- What does this sign ....?\n- Does that .... we can go home now?"
+  },
+  {
+    "front": "want [wɒnt]",
+    "back": "To feel that you would like to have or do something.\n\nsyns:\n- wish for\n- would like\n- desire\n\ne.g.:\n- Do you .... another cup of tea?\n- I .... to go home early."
+  },
+  {
+    "front": "need [niːd]",
+    "back": "To have to have or do something because it is necessary.\n\nsyns:\n- require\n- must have\n- have to have\n\ne.g.:\n- I .... a glass of water.\n- Do you .... to leave now?"
+  },
+  {
+    "front": "like [laɪk]",
+    "back": "To enjoy something or think it is good.\n\nsyns:\n- enjoy\n- be fond of\n- be into\n\ne.g.:\n- I .... your new haircut.\n- Do you .... spicy food?"
+  },
+  {
+    "front": "love [lʌv]",
+    "back": "To enjoy or like something very much.\n\nsyns:\n- adore\n- really enjoy\n- be crazy about\n\ne.g.:\n- I .... this song.\n- The kids .... playing in the snow."
+  },
+  {
+    "front": "hate [heɪt]",
+    "back": "To dislike someone or something very strongly.\n\nsyns:\n- detest\n- can't stand\n- loathe\n\ne.g.:\n- I .... waiting in the rain.\n- Do you .... waking up early?"
+  },
+  {
+    "front": "help [help]",
+    "back": "To make a task easier for somebody.\n\nsyns:\n- assist\n- lend a hand\n- give a hand\n\ne.g.:\n- Can you .... me with this bag?\n- I'll .... you wash the car."
+  },
+  {
+    "front": "try [traɪ]",
+    "back": "To make an effort to do something.\n\nsyns:\n- attempt\n- give it a go\n- make an effort\n\ne.g.:\n- I'll ... to call you tonight.\n- Can you ... to say that again?"
+  },
+  {
+    "front": "use [juːz]",
+    "back": "To do something with a tool, object or method for a purpose.\n\nsyns:\n- employ\n- make use of\n- work with\n\ne.g.:\n- Can I ... your phone?\n- What do you ... to clean this?"
+  },
+  {
+    "front": "work [wɜːk]",
+    "back": "To do a job, usually for money.\n\nsyns:\n- be employed\n- have a job\n- earn a living\n\ne.g.:\n- I .... at a small shop.\n- Do you .... on Saturdays?"
+  },
+  {
+    "front": "play [pleɪ]",
+    "back": "To take part in a game or sport.\n\nsyns:\n- take part in\n- have a game of\n- join in\n\ne.g.:\n- Shall we .... tennis on Sunday?\n- I often .... cards with my grandad."
+  },
+  {
+    "front": "learn [lɜːn]",
+    "back": "To gain knowledge or a new skill.\n\nsyns:\n- pick up\n- find out\n- gain knowledge of\n\ne.g.:\n- I want to ..... how to swim.\n- You can ..... a lot from her."
+  },
+  {
+    "front": "teach [tiːtʃ]",
+    "back": "To show someone how to do something or give them knowledge.\n\nsyns:\n- instruct\n- train\n- show how\n\ne.g.:\n- Can you ..... me how to cook rice?\n- I ..... English at a small school."
+  },
+  {
+    "front": "read [riːd]",
+    "back": "To look at and understand written words.\n\nsyns:\n- look through\n- go through\n- look over\n\ne.g.:\n- Did you .... my email?\n- I like to .... before bed."
+  },
+  {
+    "front": "write [raɪt]",
+    "back": "To put words on paper or type them into a device.\n\nsyns:\n- put in writing\n- put down\n- jot down\n\ne.g.:\n- Can you ..... your address here?\n- I'll ..... a note for the driver."
+  },
+  {
+    "front": "call [kɔːl]",
+    "back": "To contact someone by phone.\n\nsyns:\n- phone\n- ring\n- give a ring\n\ne.g.:\n- Can I .... you back in ten minutes?\n- I'll .... you when I get there."
+  },
+  {
+    "front": "meet [miːt]",
+    "back": "To come together with someone by arrangement.\n\nsyns:\n- get together\n- see\n- catch up with\n\ne.g.:\n- Can we .... at the station?\n- Let's .... for coffee tomorrow."
+  },
+  {
+    "front": "wait [weɪt]",
+    "back": "To stay somewhere until something happens or someone arrives.\n\nsyns:\n- hold on\n- hang on\n- stay until\n\ne.g.:\n- Can you .... a minute?\n- I'll .... outside the shop."
+  },
+  {
+    "front": "stay [steɪ]",
+    "back": "To remain in a place without leaving.\n\nsyns:\n- remain\n- stay put\n- not leave\n\ne.g.:\n- You can .... here while I look for it.\n- Please .... where you are."
+  },
+  {
+    "front": "leave [liːv]",
+    "back": "To go away from a place.\n\nsyns:\n- go\n- depart\n- head off\n\ne.g.:\n- I have to ..... before six.\n- What time should we ..... tomorrow?"
+  },
+  {
+    "front": "live [lɪv]",
+    "back": "To have your home in a particular place.\n\nsyns:\n- reside\n- be based\n- have your home\n\ne.g.:\n- I .... near the station.\n- Where do you .... now?"
+  },
+  {
+    "front": "move [muːv]",
+    "back": "To change the place or position of something.\n\nsyns:\n- shift\n- reposition\n- relocate\n\ne.g.:\n- Can you .... your chair a little?\n- We should .... the table nearer the window."
+  },
+  {
+    "front": "walk [wɔːk]",
+    "back": "To move from place to place on foot at a normal speed.\n\nsyns:\n- go on foot\n- travel on foot\n- make your way on foot\n\ne.g.:\n- I usually .... to the station.\n- Shall we .... home together?"
+  },
+  {
+    "front": "run [rʌn]",
+    "back": "To move quickly on foot, faster than walking.\n\nsyns:\n- race\n- sprint\n- jog\n\ne.g.:\n- We have to ... to catch the bus.\n- I ... along the river most mornings."
+  },
+  {
+    "front": "drive [draɪv]",
+    "back": "To control a car or another road vehicle as it moves.\n\nsyns:\n- operate\n- be behind the wheel of\n- take the wheel of\n\ne.g.:\n- Can you ..... me home tonight?\n- I don't ..... when I'm tired."
+  },
+  {
+    "front": "stop [stɒp]",
+    "back": "To finish an action or no longer continue doing it.\n\nsyns:\n- cease\n- quit\n- bring to an end\n\ne.g.:\n- Please .... making that noise.\n- We should .... talking and get some sleep."
+  },
+  {
+    "front": "start [stɑːt]",
+    "back": "To begin doing something or to make something begin.\n\nsyns:\n- begin\n- commence\n- get going\n\ne.g.:\n- What time does the film .....?\n- Let's ..... with the easy questions."
+  },
+  {
+    "front": "finish [ˈfɪnɪʃ]",
+    "back": "To complete an activity or task.\n\nsyns:\n- complete\n- end\n- wrap up\n\ne.g.:\n- I need five more minutes to ...... my lunch.\n- Did you ...... the book?"
+  },
+  {
+    "front": "open [ˈəʊpən]",
+    "back": "To move something so that people can get in or see inside.\n\nsyns:\n- unseal\n- uncover\n- make accessible\n\ne.g.:\n- Could you .... the window please?\n- I can't .... this jar."
+  },
+  {
+    "front": "close [kləʊz]",
+    "back": "To move a door or lid so that it covers an opening.\n\nsyns:\n- shut\n- pull shut\n- push shut\n\ne.g.:\n- Please ..... the door behind you.\n- Can you ..... the lid properly?"
+  },
+  {
+    "front": "sit [sɪt]",
+    "back": "To rest your body on a seat or another surface.\n\nsyns:\n- sit down\n- take a seat\n- be seated\n\ne.g.:\n- Would you like to ... here?\n- Don't ... on the wet grass."
+  },
+  {
+    "front": "stand [stænd]",
+    "back": "To be upright with your weight on your feet.\n\nsyns:\n- be on your feet\n- be upright\n- remain standing\n\ne.g.:\n- Could you ..... over here please?\n- Let's ..... near the front so we can see."
+  },
+  {
+    "front": "eat [iːt]",
+    "back": "To put food into your mouth, chew it and swallow it.\n\nsyns:\n- have food\n- consume food\n- take food\n\ne.g.:\n- Did you ... before you left?\n- Let's ... outside today."
+  },
+  {
+    "front": "drink [drɪŋk]",
+    "back": "To take liquid into your mouth and swallow it.\n\nsyns:\n- sip\n- swallow\n- take a drink\n\ne.g.:\n- I usually ..... water with lunch.\n- Don't ..... that while it's still hot."
+  },
+  {
+    "front": "buy [baɪ]",
+    "back": "To get something by paying money for it.\n\nsyns:\n- purchase\n- pay for\n- pick up\n\ne.g.:\n- Where did you ... those shoes?\n- I need to ... some milk."
+  },
+  {
+    "front": "sell [sel]",
+    "back": "To give something to someone in exchange for money.\n\nsyns:\n- trade for money\n- offer for sale\n- deal in\n\ne.g.:\n- Do you .... bus tickets here?\n- We might .... our old car."
+  },
+  {
+    "front": "pay [peɪ]",
+    "back": "To give money for something or to settle a bill.\n\nsyns:\n- settle\n- cover the cost\n- hand over the money\n\ne.g.:\n- Can I ... by card?\n- I'll ... for the tickets."
+  },
+  {
+    "front": "cost [kɒst]",
+    "back": "To have a particular price or require a certain amount of money.\n\nsyns:\n- be priced at\n- come to\n- set you back\n\ne.g.:\n- How much does this ....?\n- It won't .... much to fix."
+  },
+  {
+    "front": "send [send]",
+    "back": "To cause a message, person or thing to go somewhere.\n\nsyns:\n- dispatch\n- forward\n- pass on\n\ne.g.:\n- Could you .... me a photo?\n- I'll .... the parcel tomorrow."
+  },
+  {
+    "front": "show [ʃəʊ]",
+    "back": "To let somebody see something or demonstrate it to them.\n\nsyns:\n- display\n- reveal\n- let someone see\n\ne.g.:\n- Can you .... me your new bag?\n- I'll .... you how it works."
+  },
+  {
+    "front": "turn [tɜːn]",
+    "back": "To change direction or face a different way.\n\nsyns:\n- rotate\n- pivot\n- swivel\n\ne.g.:\n- Please .... right at the next corner.\n- If you .... around, you'll see the door."
+  },
+  {
+    "front": "change [tʃeɪndʒ]",
+    "back": "To make something different from the way it was.\n\nsyns:\n- alter\n- modify\n- adjust\n\ne.g.:\n- Can we ...... the time of our call?\n- I wouldn't ...... a thing."
+  },
+  {
+    "front": "feel [fiːl]",
+    "back": "To experience a particular emotion or physical state.\n\nsyns:\n- experience\n- sense\n- be aware of\n\ne.g.:\n- Do you .... better today?\n- I .... a bit cold in here."
+  },
+  {
+    "front": "sleep [sliːp]",
+    "back": "To rest with your eyes shut and without being awake.\n\nsyns:\n- slumber\n- get some sleep\n- be asleep\n\ne.g.:\n- I can't ..... with the light on.\n- Do you ..... well on trains?"
+  },
+  {
+    "front": "wake [weɪk]",
+    "back": "To stop being asleep or make someone stop sleeping.\n\nsyns:\n- wake up\n- awaken\n- come round\n\ne.g.:\n- I usually .... before seven.\n- Can you .... me at eight?"
+  },
+  {
+    "front": "wash [wɒʃ]",
+    "back": "To clean something with water, often with soap.\n\nsyns:\n- clean\n- rinse\n- scrub\n\ne.g.:\n- Please .... your hands before dinner.\n- I'll .... the apples before we eat them."
+  },
+  {
+    "front": "wear [weə]",
+    "back": "To have clothes, shoes or accessories on your body.\n\nsyns:\n- have on\n- be dressed in\n- sport\n\ne.g.:\n- Do I need to .... a coat?\n- I usually .... jeans to work."
+  },
+  {
+    "front": "choose [tʃuːz]",
+    "back": "To decide which person or thing you want from the options.\n\nsyns:\n- pick\n- select\n- opt for\n\ne.g.:\n- You can ...... any seat you like.\n- Which one would you ......?"
+  },
+  {
+    "front": "decide [dɪˈsaɪd]",
+    "back": "To make a choice after thinking about what to do.\n\nsyns:\n- make up your mind\n- choose\n- settle on\n\ne.g.:\n- We can ...... what to eat later.\n- Have you had time to ...... yet?"
+  },
+  {
+    "front": "agree [əˈɡriː]",
+    "back": "To have the same opinion as someone else.\n\nsyns:\n- concur\n- see eye to eye\n- share that view\n\ne.g.:\n- I ..... with you about the price.\n- Do you ..... that we should leave early?"
+  },
+  {
+    "front": "happy [ˈhæpi]",
+    "back": "Feeling pleased or full of joy.\n\nsyns:\n- glad\n- pleased\n- cheerful\n\ne.g.:\n- She looked really ..... to see us.\n- I'm ..... with the way it turned out."
+  },
+  {
+    "front": "sad [sæd]",
+    "back": "Feeling unhappy, often because something unpleasant has happened.\n\nsyns:\n- unhappy\n- upset\n- down\n\ne.g.:\n- I felt ... when he left.\n- You sound ... today."
+  },
+  {
+    "front": "tired [ˈtaɪəd]",
+    "back": "Feeling that you need rest or sleep.\n\nsyns:\n- weary\n- worn out\n- sleepy\n\ne.g.:\n- Are you ..... after the trip?\n- I'm too ..... to cook tonight."
+  },
+  {
+    "front": "busy [ˈbɪzi]",
+    "back": "Having a lot to do or little free time.\n\nsyns:\n- occupied\n- tied up\n- in the middle of things\n\ne.g.:\n- I'm .... right now; can I call later?\n- Are you .... this weekend?"
+  },
+  {
+    "front": "ready [ˈredi]",
+    "back": "Prepared to do something or to be used.\n\nsyns:\n- prepared\n- set\n- all set\n\ne.g.:\n- Are you ..... to order?\n- Dinner will be ..... in five minutes."
+  },
+  {
+    "front": "easy [ˈiːzi]",
+    "back": "Not difficult to do or understand.\n\nsyns:\n- simple\n- straightforward\n- effortless\n\ne.g.:\n- The instructions were .... to follow.\n- It's .... to find the station."
+  },
+  {
+    "front": "hard [hɑːd]",
+    "back": "Difficult to do or understand.\n\nsyns:\n- difficult\n- tough\n- challenging\n\ne.g.:\n- That question was .... to answer.\n- It's .... to hear you from here."
+  },
+  {
+    "front": "good [ɡʊd]",
+    "back": "Of a quality that makes it useful, enjoyable or satisfactory.\n\nsyns:\n- fine\n- decent\n- satisfactory\n\ne.g.:\n- That was a really .... film.\n- Do you know a .... place for lunch?"
+  },
+  {
+    "front": "bad [bæd]",
+    "back": "Not good in quality or condition.\n\nsyns:\n- poor\n- unsatisfactory\n- substandard\n\ne.g.:\n- We had a ... meal there once.\n- That's a ... idea if you're in a hurry."
+  },
+  {
+    "front": "big [bɪɡ]",
+    "back": "Large in size, amount or number.\n\nsyns:\n- large\n- sizeable\n- substantial\n\ne.g.:\n- They have a ... garden.\n- That's a ... difference in price."
+  },
+  {
+    "front": "small [smɔːl]",
+    "back": "Not large in size, amount or number.\n\nsyns:\n- little\n- compact\n- slight\n\ne.g.:\n- I only need a ..... bag.\n- We live in a ..... flat."
+  },
+  {
+    "front": "new [njuː]",
+    "back": "Recently made, bought or obtained.\n\nsyns:\n- recent\n- fresh\n- brand-new\n\ne.g.:\n- Have you seen my ... coat?\n- The shop has a ... owner."
+  },
+  {
+    "front": "old [əʊld]",
+    "back": "Having existed or been used for a long time.\n\nsyns:\n- long-standing\n- aged\n- not new\n\ne.g.:\n- I found an ... photo of us.\n- This is a very ... building."
+  },
+  {
+    "front": "early [ˈɜːli]",
+    "back": "Before the usual, expected or planned time.\n\nsyns:\n- ahead of time\n- in advance\n- beforehand\n\ne.g.:\n- You're .....; we start at nine.\n- I got here ..... to find a seat."
+  },
+  {
+    "front": "late [leɪt]",
+    "back": "After the expected, usual or planned time.\n\nsyns:\n- behind schedule\n- delayed\n- tardy\n\ne.g.:\n- Sorry I'm .... for dinner.\n- The bus is running .... again."
+  },
+  {
+    "front": "right [raɪt]",
+    "back": "Correct or true, rather than mistaken.\n\nsyns:\n- correct\n- accurate\n- true\n\ne.g.:\n- Is this the ..... address?\n- You were ..... about the weather."
+  },
+  {
+    "front": "wrong [rɒŋ]",
+    "back": "Not correct or not the one that is intended.\n\nsyns:\n- incorrect\n- mistaken\n- inaccurate\n\ne.g.:\n- I got on the ..... bus.\n- Something is ..... with the printer."
+  },
+  {
+    "front": "sure [ʃɔː]",
+    "back": "Feeling certain that something is true.\n\nsyns:\n- certain\n- convinced\n- confident\n\ne.g.:\n- Are you .... we have enough time?\n- I'm not .... where I left it."
+  },
+  {
+    "front": "different [ˈdɪfərənt]",
+    "back": "Not the same as another person or thing.\n\nsyns:\n- dissimilar\n- distinct\n- unlike\n\ne.g.:\n- Can we try a ......... route?\n- This one tastes ......... from the last one."
+  },
+  {
+    "front": "same [seɪm]",
+    "back": "Not different in identity, kind or amount.\n\nsyns:\n- identical\n- matching\n- unchanged\n\ne.g.:\n- We took the .... train home.\n- Are we talking about the .... person?"
+  },
+  {
+    "front": "really [ˈrɪəli]",
+    "back": "Used to say that something is true and not just imagined or claimed.\n\nsyns:\n- actually\n- truly\n- in fact\n\ne.g.:\n- Did you ...... see him at the party?\n- Is it ...... raining again?"
+  },
+  {
+    "front": "maybe [ˈmeɪbi]",
+    "back": "Used when something is possible but not certain.\n\nsyns:\n- perhaps\n- possibly\n- it could be that\n\ne.g.:\n- ..... we can go on Friday.\n- Is she at home? ....., but I'm not sure."
+  },
+  {
+    "front": "often [ˈɒfən]",
+    "back": "Many times or on many occasions.\n\nsyns:\n- frequently\n- regularly\n- a lot\n\ne.g.:\n- Do you ..... eat out?\n- I ..... take the bus to work."
+  },
+  {
+    "front": "sometimes [ˈsʌmtaɪmz]",
+    "back": "On some occasions but not all the time.\n\nsyns:\n- occasionally\n- now and then\n- from time to time\n\ne.g.:\n- I ......... walk home after work.\n- Do you ......... wake up before six?"
+  }
+]

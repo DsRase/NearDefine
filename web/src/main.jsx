@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { modes, start } from './study.js';
+import { CLEANUP, modes, start } from './study.js';
+import { ALL_CARDS, NO_CATEGORY, NO_CATEGORY_LABEL, selectCards } from './categories.js';
+import { Catalog } from './Catalog.jsx';
 import { Stats } from './Stats.jsx';
 import { Training } from './Training.jsx';
 import './style.css';
@@ -16,9 +18,13 @@ async function api(path, options) {
 
 function App() {
   const [cards, setCards] = useState([]);
+  const [category, setCategory] = useState(ALL_CARDS);
+  const [categories, setCategories] = useState([]);
+  const [newCategory, setNewCategory] = useState(NO_CATEGORY);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [trainingFeedback, setTrainingFeedback] = useState(null);
   const [session, setSession] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const dialog = useRef(null);
@@ -50,10 +56,20 @@ function App() {
     setFeedback(null);
   }
 
+  async function readCatalog() {
+    const [latestCards, latestCategories] = await Promise.all([api('/api/cards'), api('/api/categories')]);
+    setCards(latestCards);
+    setCategories(latestCategories);
+    const exists = value => latestCategories.some(item => item.id === value);
+    setCategory(current => current === NO_CATEGORY || exists(current) ? current : ALL_CARDS);
+    setNewCategory(current => exists(current) ? current : NO_CATEGORY);
+    return latestCards;
+  }
+
   async function load() {
     setLoading(true);
     setFeedback(null);
-    try { setCards(await api('/api/cards')); }
+    try { await readCatalog(); }
     catch (e) { setFeedback({ error: true, text: e.message }); }
     finally { setLoading(false); }
   }
@@ -65,16 +81,24 @@ function App() {
     const form = e.currentTarget;
     const body = new FormData(form);
     if (!body.get('image')?.name) body.delete('image');
+    if (newCategory === NO_CATEGORY) body.delete('category');
     setBusy(true);
     setFeedback(null);
     try {
       const card = await api('/api/cards', { method: 'POST', body });
       setCards(prev => [card, ...prev]);
       form.reset();
+      setNewCategory(NO_CATEGORY);
       setImageFile(null);
       setFeedback({ text: 'Карточка добавлена.' });
     } catch (e) { setFeedback({ error: true, text: e.message }); }
     finally { setBusy(false); }
+  }
+
+  function confirmRemove(card) {
+    setFeedback(null);
+    setDeleteTarget(card);
+    dialog.current.showModal();
   }
 
   async function remove() {
@@ -91,25 +115,77 @@ function App() {
     finally { setBusy(false); }
   }
 
+  async function createCategory(name, cardIds) {
+    setBusy(true);
+    try {
+      const created = await api('/api/categories', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, card_ids: cardIds })
+      });
+      const selected = new Set(cardIds);
+      setCategories(prev => [...prev, created]);
+      setCards(prev => prev.map(card => selected.has(card.id) ? { ...card, category: created.id } : card));
+    } finally { setBusy(false); }
+  }
+
+  async function removeCategory(id) {
+    setBusy(true);
+    try {
+      await api('/api/categories/' + encodeURIComponent(id), { method: 'DELETE' });
+      setCategories(prev => prev.filter(item => item.id !== id));
+      setCategory(current => current === id ? ALL_CARDS : current);
+      setNewCategory(current => current === id ? NO_CATEGORY : current);
+      setCards(prev => prev.map(card => card.category === id ? { ...card, category: null } : card));
+    } finally { setBusy(false); }
+  }
+
   async function train(mode) {
     setLoading(true);
     setFeedback(null);
+    setTrainingFeedback(null);
     try {
-      const latest = await api('/api/cards');
-      setCards(latest);
+      const [latest, scores] = await Promise.all([readCatalog(), mode.scored ? api('/api/card-scores') : []]);
+      const trainingCards = selectCards(latest, category);
+      const next = start(trainingCards, mode, undefined, scores);
+      if (!next.order.length) {
+        setSession(null);
+        setTrainingFeedback({ text: mode.id === CLEANUP
+          ? 'Нет карточек с результатом выше 50% в выбранной категории.'
+          : 'В выбранной категории пока нет карточек.' });
+        return;
+      }
       setImageFile(null);
-      setSession(latest.length ? { ...start(latest, mode), id: crypto.randomUUID() } : null);
-    } catch (e) { setFeedback({ error: true, text: e.message }); }
-    finally { setLoading(false); }
+      setSession({ ...next, id: crypto.randomUUID(), categoryLabel: category === ALL_CARDS ? null : categoryLabel });
+    } catch (e) {
+      const error = { error: true, text: e.message };
+      if (session) setFeedback(error);
+      else setTrainingFeedback(error);
+    } finally { setLoading(false); }
   }
+
+  const visibleCards = selectCards(cards, category);
+  const categoryLabel = category === NO_CATEGORY ? NO_CATEGORY_LABEL : categories.find(item => item.id === category)?.name;
 
   return <main>
     <header><span className="badge">ND</span><div><h1>NearDefine</h1><p>Карточки для слов и терминов</p></div></header>
     {session ? <Training api={api} session={session} setSession={setSession} train={train}
-      feedback={feedback} loading={loading} /> : <>
-      <section className="panel"><h2>Тренировка</h2><div className="actions">{modes.map(mode =>
-        <button key={mode.id} className="primary" disabled={loading || busy || !cards.length} onClick={() => train(mode)}>{mode.label}</button>
-      )}</div></section>
+      feedback={feedback} loading={loading} busy={busy} cards={cards} onRemoveCard={confirmRemove} /> : <>
+      <section className="panel"><h2>Тренировка</h2>
+        <div className="category-control">
+          <label htmlFor="card-category">Категория</label>
+          <select id="card-category" value={category} disabled={loading || busy}
+            onChange={event => { setCategory(event.target.value); setTrainingFeedback(null); }}>
+            <option value={ALL_CARDS}>Все карточки</option>
+            <option value={NO_CATEGORY}>{NO_CATEGORY_LABEL}</option>
+            {categories.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+          </select>
+        </div>
+        <div className="actions">{modes.map(mode =>
+          <button key={mode.id} className="primary" disabled={loading || busy || !visibleCards.length} onClick={() => train(mode)}>{mode.label}</button>
+        )}</div>
+        {trainingFeedback && <p className={trainingFeedback.error ? 'error' : 'muted'}
+          role={trainingFeedback.error ? 'alert' : 'status'}>{trainingFeedback.text}</p>}
+      </section>
       <section className="panel"><h2>Новая карточка</h2>
         <form onSubmit={create}>
           <div className="fields">
@@ -126,25 +202,28 @@ function App() {
                 onClick={() => { imageField.current.value = ''; setImageFile(null); }}>×</button>}
             </div>
           </div>
-          <button type="submit" className="primary" disabled={busy}>Добавить карточку</button>
+          <div className="new-card-actions">
+            <button type="submit" className="primary" disabled={busy || loading}>Добавить карточку</button>
+            <label className="new-card-category">Категория новой карточки
+              <select name="category" value={newCategory} disabled={busy || loading}
+                onChange={event => setNewCategory(event.target.value)}>
+                <option value={NO_CATEGORY}>{NO_CATEGORY_LABEL}</option>
+                {categories.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+              </select>
+            </label>
+          </div>
         </form>
         {feedback && <p className={feedback.error ? 'error' : 'success'} role={feedback.error ? 'alert' : 'status'}>{feedback.text}</p>}
       </section>
       <Stats api={api} cards={cards} />
-      <section className="panel"><div className="row"><h2>Все карточки <span className="muted">({cards.length})</span></h2>
-        <button disabled={loading || busy} onClick={load}>Обновить</button></div>
-        {loading ? <p>Загрузка…</p> : cards.length ? <ul>{cards.map(c => <li key={c.id}>
-          <div className="image-square list-image">{c.image_url && <img src={c.image_url} alt="Иллюстрация" loading="lazy" />}</div>
-          <div className="card-copy"><strong>{c.front}</strong><p>{c.back}</p></div>
-          <button className="danger" disabled={busy} aria-label={'Удалить карточку: ' + c.front}
-            onClick={() => {setDeleteTarget(c); dialog.current.showModal();}}>Удалить</button></li>)}</ul> :
-          <p className="muted">Пока нет карточек. Добавь первую или отправь её через API.</p>}
-      </section>
-      <dialog ref={dialog} onClose={() => setDeleteTarget(null)} aria-labelledby="delete-title"><h2 id="delete-title">Удалить карточку?</h2>
-        <p>{deleteTarget?.front}</p><div className="actions"><button autoFocus onClick={() => dialog.current.close()}>Отмена</button>
-        <button className="danger" onClick={remove}>Да, удалить</button></div></dialog>
+      <Catalog cards={cards} categories={categories} loading={loading} busy={busy} onRefresh={load}
+        onRemoveCard={confirmRemove}
+        onCreateCategory={createCategory} onRemoveCategory={removeCategory} />
       <footer><a href="/docs">Документация API</a></footer>
     </>}
+    <dialog ref={dialog} onClose={() => setDeleteTarget(null)} aria-labelledby="delete-title"><h2 id="delete-title">Удалить карточку?</h2>
+      <p>{deleteTarget?.front}</p><div className="actions"><button autoFocus onClick={() => dialog.current.close()}>Отмена</button>
+      <button className="danger" onClick={remove}>Да, удалить</button></div></dialog>
   </main>;
 }
 

@@ -1,0 +1,57 @@
+.catalog { margin-bottom: 14px }
+.catalog-divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0 16px }
+.catalog-input, .new-card-category select {
+  display: block; min-width: 0; width: 100%; padding: 8px 10px;
+  color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font: inherit;
+}
+.catalog-input:focus-visible, .new-card-category select:focus-visible, .catalog input[type=checkbox]:focus-visible {
+  outline: 2px solid var(--mint); outline-offset: 3px;
+}
+.catalog > .catalog-input { margin-bottom: 12px }
+.catalog-group { padding: 12px 14px; margin: 8px 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px }
+.catalog-group-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px }
+.catalog-default .catalog-group-header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) }
+.catalog-group-header h3 { min-width: 0; margin: 0 }
+.catalog-disclosure { display: flex; align-items: center; gap: 5px; width: 100%; padding: 4px 0; border: 0; background: transparent; text-align: start }
+.catalog-disclosure .chevron { flex: 0 0 24px }
+.catalog-disclosure[aria-expanded=true] .chevron { transform: rotate(90deg) }
+.catalog-group-name { overflow-wrap: anywhere }
+.catalog-group-actions { display: flex; justify-self: end; align-items: center; gap: 6px }
+.catalog-group-actions button,.catalog-add { padding: 5px 8px; white-space: nowrap }
+.catalog-group-actions button[title="Обновить"] { min-width: 35px }
+.catalog-refresh-narrow { display: none }
+.catalog-delete { inline-size: 88px }
+.catalog-delete, .catalog-cancel { background: #472b38; color: #ffc0c7; border-color: #724052 }
+.catalog-delete:hover, .catalog-cancel:hover { background: #5a3242 }
+.catalog-add, .catalog-confirm { background: #253e39; color: #a9edca; border-color: #3a695b }
+.catalog-add:hover, .catalog-confirm:hover { background: #2e5147 }
+.catalog-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 260ms ease, opacity 200ms ease }
+.catalog-fold[data-open=true] { grid-template-rows: 1fr; opacity: 1 }
+.catalog-fold-inner { min-height: 0; overflow: hidden }
+.catalog-empty { margin: 8px 0 }
+.new-card-actions { display: flex; align-items: end; gap: 12px; flex-wrap: wrap }
+.new-card-category { min-width: min(230px, 100%); max-width: 100%; font-size: 14px; color: var(--muted) }
+.new-card-category select { margin-top: 4px; color: #f1f2fa; font-size: 16px }
+.catalog-dialog { width: min(650px, 94vw); max-width: none; max-height: 92dvh; border-radius: 8px }
+.catalog-dialog form { display: grid; gap: 10px }
+.catalog-dialog-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 8px }
+.catalog-dialog-heading input { margin-top: 4px }
+.catalog-dialog-heading button { width: 42px; height: 42px; padding: 0; font-size: 24px }
+.catalog-dialog-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px }
+.catalog-check, .catalog-choice { display: flex; gap: 8px; align-items: center; font-weight: 400 }
+.catalog-check { font-size: 14px }
+.catalog-check input, .catalog-choice input { flex: 0 0 auto; margin: 0; accent-color: var(--mint) }
+.catalog-choice-list { padding: 4px 10px; height: min(52dvh, 480px); min-height: 80px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border); border-radius: 7px; background: var(--surface) }
+.catalog-choice { padding: 6px 0; overflow-wrap: anywhere; cursor: pointer }
+.catalog-choice + .catalog-choice { border-top: 1px solid var(--border) }
+.catalog-selected { font-size: 14px }
+@media (max-width: 460px) {
+  .catalog-group { padding-inline: 8px }
+  .catalog-group-header { gap: 5px }
+  .catalog-add { font-size: .79rem; white-space: normal }
+  .catalog-refresh-wide { display: none }
+  .catalog-refresh-narrow { display: inline }
+  .catalog-delete { inline-size: 74px }
+  .catalog-dialog { padding: 12px }
+}
+@media (prefers-reduced-motion: reduce) { .catalog-fold { transition: none } }

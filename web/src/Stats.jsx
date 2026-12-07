@@ -5,18 +5,17 @@ const format = new Intl.NumberFormat('ru', { maximumFractionDigits: 1 });
 
 export function ScoreChart({ result, compact = false }) {
   const { percentage, tone } = score(result);
-  return <div className={`score ${compact ? 'compact' : tone}`}>
+  return <div className={`score ${tone}${compact ? ' compact' : ''}`}>
     <strong className="score-percent">{format.format(percentage)}%</strong>
     <div className="pie" style={{ '--percent': `${percentage}%` }} aria-hidden="true" />
   </div>;
 }
 
-function Ranking({ title, entries }) {
-  return <div className="ranking"><h3>{title}</h3>
+function Ranking({ title, entries, tone }) {
+  return <div className="ranking"><h3 className={tone}>{title}</h3>
     {entries.length ? <table>
-      <thead><tr><th>Карточка</th><th>Отметок</th></tr></thead>
-      <tbody>{entries.map(({ front, count }, index) =>
-        <tr key={index}><td>{front}</td><td>{count}</td></tr>)}</tbody>
+      <tbody>{entries.map(({ front, success_rate }, index) =>
+        <tr key={index}><td>{front}</td><td>{format.format(success_rate)}%</td></tr>)}</tbody>
     </table> : <p className="muted">Пока нет отметок.</p>}
   </div>;
 }
@@ -52,14 +51,14 @@ export function Stats({ api, cards }) {
               <ScoreChart result={stats.last_run} compact />
               <div><h3>Последний прогон</h3>
                 <p>Всего прогонов: {stats.total_runs}</p>
-                <p>Больше 50%: {stats.above_half}</p>
-                <p>Меньше 50%: {stats.below_half}</p>
+                <p className="stats-positive">{'> 50%:'} {stats.above_half}</p>
+                <p className="stats-negative">{'< 50%:'} {stats.below_half}</p>
                 {stats.at_half > 0 && <p>Ровно 50%: {stats.at_half}</p>}
               </div>
             </div>
             {(stats.top_known.length > 0 || stats.top_unknown.length > 0) && <div className="rankings">
-              <Ranking title="Топ-5: знаю" entries={stats.top_known} />
-              <Ranking title="Топ-5: не знаю" entries={stats.top_unknown} />
+              <Ranking tone="stats-positive" title="Топ-5: знаю" entries={stats.top_known} />
+              <Ranking tone="stats-negative" title="Топ-5: не знаю" entries={stats.top_unknown} />
             </div>}
           </>}
       </div>

@@ -74,7 +74,6 @@ dialog::backdrop { background: #0009 }
 .score { --chart: #f9919d; display: grid; justify-items: center; gap: 6px; color: var(--chart) }
 .score.middle { --chart: #f5cd70 }
 .score.high { --chart: #a9edca }
-.score.compact { --chart: #f1f2fa }
 .score-percent { font-size: clamp(44px, 8vw, 74px); line-height: 1; font-variant-numeric: tabular-nums }
 .pie { inline-size: 132px; block-size: 132px; border-radius: 50%; background: conic-gradient(var(--chart) var(--percent), #363d51 0) }
 .compact .score-percent { font-size: 22px }
@@ -97,10 +96,13 @@ dialog::backdrop { background: #0009 }
 .stats-inner > :first-child { margin-top: 14px }
 .last-run { display: flex; align-items: center; gap: 18px; padding: 12px; border: 1px solid var(--border); border-radius: 10px }
 .rankings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px }
+.stats-positive { color: var(--mint) }
+.stats-negative { color: #ffb6bb }
+.ranking + .ranking { position: relative }
+.ranking + .ranking::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: -8px; border-inline-start: 1px solid var(--border) }
 .ranking table { width: 100%; border-collapse: collapse; text-align: start }
-.ranking td, .ranking th { border-bottom: 1px solid var(--border); padding: 5px 8px 5px 0; text-align: start; overflow-wrap: anywhere }
-.ranking td:last-child, .ranking th:last-child { width: 1px; text-align: right }
-.ranking th { color: var(--muted); font-size: 13px }
+.ranking td { border-bottom: 1px solid var(--border); padding: 5px 8px 5px 0; text-align: start; overflow-wrap: anywhere }
+.ranking td:last-child { width: 1px; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums }
 .error { color: #ffb6bb; margin-top: 12px }
 .success { color: var(--mint); margin-top: 12px }
 a { color: var(--mint) }
@@ -113,6 +115,7 @@ footer { padding: 4px }
   main { padding: 22px 12px }
   .panel { padding: 15px }
   .rankings { grid-template-columns: 1fr }
+  .ranking + .ranking::before { inset-block: -8px auto; inset-inline: 0; border-inline-start: 0; border-block-start: 1px solid var(--border) }
   li { gap: 9px }
   li button { grid-column: 2; justify-self: start }
 }
@@ -120,3 +123,8 @@ footer { padding: 4px }
   .study-face, .stats-fold, .chevron { transition: none }
   .face-content { animation: none }
 }
+
+.category-control { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px }
+.category-control label { color: var(--muted); font-size: 14px }
+.category-control select { min-width: min(220px, 100%); max-width: 100%; padding: 6px 9px; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font: inherit }
+.category-control select:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px }

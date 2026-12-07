@@ -1,0 +1,82 @@
+[
+  {
+    "front": "breakpoint [ˈbreɪkpɔɪnt]",
+    "back": "A marked place in code where a debugger pauses execution so you can inspect the program.\n\nsyns:\n- debug stop\n- debugger pause point\n- execution stop point\n\ne.g.:\n- Set a .......... just before the calculation.\n- The debugger pauses at the .......... when that branch runs."
+  },
+  {
+    "front": "function [ˈfʌŋkʃən]",
+    "back": "A named or reusable piece of code that carries out a task and may return a result.\n\nsyns:\n- routine\n- subroutine\n- callable\n\ne.g.:\n- Write a ........ that converts seconds to minutes.\n- The ........ returns an empty list when there are no results."
+  },
+  {
+    "front": "loop [luːp]",
+    "back": "A programming structure that repeats instructions while a condition holds or for each item in a collection.\n\nsyns:\n- iteration structure\n- repeating block\n- repetition construct\n\ne.g.:\n- The .... processes one record at a time.\n- We used a .... to print every item in the array."
+  },
+  {
+    "front": "array [əˈreɪ]",
+    "back": "A collection of values kept in a definite order and accessed by position.\n\nsyns:\n- indexed collection\n- ordered collection\n- indexed sequence\n\ne.g.:\n- The first element in the ..... is a date.\n- Pass the whole ..... to the sorting routine."
+  },
+  {
+    "front": "parameter [pəˈræmɪtə]",
+    "back": "A named input in the definition of a function.\n\nsyns:\n- formal argument\n- input variable\n- named input\n\ne.g.:\n- Give the optional ......... a sensible default value.\n- The second ......... represents the number of attempts allowed."
+  },
+  {
+    "front": "boolean [ˈbuːliən]",
+    "back": "A type or value that has only two possible states: true or false.\n\nsyns:\n- truth value\n- logical value\n- true-or-false flag\n\ne.g.:\n- Use a ....... to show whether the form is valid.\n- The check returns a ......., not a string."
+  },
+  {
+    "front": "string [strɪŋ]",
+    "back": "A sequence of characters used to represent text in a program.\n\nsyns:\n- text value\n- character sequence\n- text data\n\ne.g.:\n- The search box sends an empty ...... when nothing is typed.\n- Save the postal code as a ...... so it can start with zero."
+  },
+  {
+    "front": "repository [rɪˈpɒzɪtəri]",
+    "back": "A storage location for project files and their version history.\n\nsyns:\n- codebase store\n- version-controlled project\n- source archive\n\ne.g.:\n- Clone the .......... before making your first change.\n- The .......... contains the server code and the setup instructions."
+  },
+  {
+    "front": "branch [brɑːntʃ]",
+    "back": "A separate line of development within a version-controlled project.\n\nsyns:\n- development line\n- version line\n- code line\n\ne.g.:\n- Create a ...... for the new settings screen.\n- I switched to the release ...... to check the latest fix."
+  },
+  {
+    "front": "commit [kəˈmɪt]",
+    "back": "A recorded set of changes in a version-controlled project.\n\nsyns:\n- changeset\n- recorded revision\n- saved snapshot\n\ne.g.:\n- Keep the test and the corresponding fix in the same .......\n- This ...... removes two files that are no longer used."
+  },
+  {
+    "front": "dependency [dɪˈpendənsi]",
+    "back": "A library or other component that a program needs in order to build or work.\n\nsyns:\n- required package\n- external requirement\n- required component\n\ne.g.:\n- The new .......... adds image support.\n- We removed a .......... that the project no longer uses."
+  },
+  {
+    "front": "interface [ˈɪntəfeɪs]",
+    "back": "A defined set of operations through which one part of a program can use another.\n\nsyns:\n- contract\n- interaction boundary\n- public surface\n\ne.g.:\n- Keep the ......... small so new implementations are easy to write.\n- Both storage classes implement the same .........."
+  },
+  {
+    "front": "endpoint [ˈendpɔɪnt]",
+    "back": "A specific address and operation that a client can use to communicate with a service.\n\nsyns:\n- API route\n- service address\n- API entry point\n\ne.g.:\n- The new ........ returns only active accounts.\n- Call this ........ to download the report."
+  },
+  {
+    "front": "payload [ˈpeɪləʊd]",
+    "back": "The useful data carried in a message, separate from its routing or control information.\n\nsyns:\n- message data\n- body\n- content\n\ne.g.:\n- The response ....... contains three fields.\n- The event ....... includes the new status and the record ID."
+  },
+  {
+    "front": "exception [ɪkˈsepʃən]",
+    "back": "A signal that interrupts normal program execution when something unexpected occurs.\n\nsyns:\n- error signal\n- runtime error\n- exceptional condition\n\ne.g.:\n- The parser raises an ......... when the input is incomplete.\n- Catch the specific ......... instead of hiding every error."
+  },
+  {
+    "front": "debug [ˌdiːˈbʌɡ]",
+    "back": "To look for the cause of faults in code and fix them.\n\nsyns:\n- troubleshoot\n- diagnose faults\n- trace and fix errors\n\ne.g.:\n- Use the smaller example to ..... the calculation.\n- I need to ..... the import before we release it."
+  },
+  {
+    "front": "refactor [ˌriːˈfæktə]",
+    "back": "To reorganise existing code without changing what it does from the user's point of view.\n\nsyns:\n- restructure\n- reorganise\n- rework internally\n\ne.g.:\n- We can ........ this module once the tests are in place.\n- The goal is to ........ the code without changing its output."
+  },
+  {
+    "front": "fixture [ˈfɪkstʃə]",
+    "back": "A piece of data or a prepared state that a software test depends on.\n\nsyns:\n- test setup\n- test data\n- prepared test state\n\ne.g.:\n- This ....... creates an account with no orders.\n- Reuse the same ....... in both tests so the data stays consistent."
+  },
+  {
+    "front": "assertion [əˈsɜːʃən]",
+    "back": "A check in code, often in a test, that fails if an expected condition is not true.\n\nsyns:\n- check\n- verification\n- condition check\n\ne.g.:\n- Add an ......... that compares the expected and actual totals.\n- The last ......... failed because the list was empty."
+  },
+  {
+    "front": "regression [rɪˈɡreʃən]",
+    "back": "A problem introduced by a change that makes previously working behaviour fail.\n\nsyns:\n- new breakage\n- reintroduced fault\n- loss of working behaviour\n\ne.g.:\n- The release introduced a .......... in the date picker.\n- This test checks for a .......... in the sign-up flow."
+  }
+]
